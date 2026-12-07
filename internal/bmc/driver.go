@@ -41,8 +41,7 @@ type Driver interface {
 	CollectInventory(ctx context.Context, addr string, cred Credentials) (HardwareView, error)
 }
 
-// VolumeSpec declares a RAID volume on a storage controller (docs/09-roadmap.md
-// M6 硬 RAID): Redfish Volume creation, or the fake equivalent.
+// VolumeSpec declares a RAID volume on a storage controller (docs/07-bmc.md §6.7): Redfish Volume creation, or the fake equivalent.
 type VolumeSpec struct {
 	Name     string // volume label; the logical drive surfaces under this name
 	RAIDType string // "RAID0" | "RAID1" | "RAID5" | "RAID10"

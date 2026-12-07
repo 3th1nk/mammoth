@@ -1,6 +1,6 @@
 package api
 
-// The address-starvation preflight (docs/09-roadmap.md「装机网段地址服务
+// The address-starvation preflight (docs/operations.md §4.5.0「装机网段地址服务
 // 可观测」layer 3): a zero-declared-network install on a machine whose MAC
 // sighted recent starvation gets the warning line; a declared-static spec
 // or a clean MAC gets none. Non-blocking either way (202). PG-gated via

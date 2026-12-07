@@ -14,7 +14,7 @@ import (
 	"github.com/3th1nk/mammoth/internal/store"
 )
 
-// The dd pathway's compressed-image facts (docs/09「镜像直写通路」): a gzip
+// The dd pathway's compressed-image facts (docs/04-install-spec.md §5.45): a gzip
 // artifact lands ready with its compression format and the UNCOMPRESSED
 // digest/span the runtime verifies — not the compressed file's registration
 // digest. PG-gated via MAMMOTH_TEST_PG_DSN (`make test-pg`).

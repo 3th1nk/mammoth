@@ -15,7 +15,7 @@ import (
 	"github.com/3th1nk/mammoth/internal/store"
 )
 
-// ── zero-registration surface (docs/09-roadmap.md) ─────────────────────────
+// ── zero-registration surface (docs/11-pxe-walkthrough.md) ─────────────────────────
 // Machine face: the shared enrollment payload serves unknown MACs; the
 // report endpoint records their /sys scan into pending_machines. Control
 // face: pending-machines lists what the room announced by itself. Promotion

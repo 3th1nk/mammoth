@@ -1,6 +1,6 @@
 package netboot
 
-// Address-service observability (docs/09-roadmap.md「装机网段地址服务可
+// Address-service observability (docs/operations.md §4.5.0「装机网段地址服务可
 // 观测」, design finalized 2026-10-30): the provisioning segment's DHCP
 // health is the highest-frequency root cause of silent install failures —
 // site-DHCP flaps, no site DHCP, pool exhaustion all look like an install

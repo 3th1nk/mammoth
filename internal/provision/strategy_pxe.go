@@ -42,7 +42,7 @@ func (s *pxeStrategy) prepare(ctx context.Context, b *bootSession) error {
 	if err := requireDiskHeadroom(e.BootTreeDir, 3<<30); err != nil {
 		return classifiedErr("INSTALL_MEDIA_BUILD_FAILED", false, "%s", err.Error())
 	}
-	// The dd pathway (docs/09「镜像直写通路」) has no distro ISO: the spec's
+	// The dd pathway (docs/04-install-spec.md §5.45) has no distro ISO: the spec's
 	// image.source is the whole-disk image URL and the MACHINE streams it
 	// directly (checksum verified on the written stream) — the engine only
 	// stages the alpine netboot carrier tree.

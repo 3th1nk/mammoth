@@ -10,7 +10,7 @@ import (
 	"github.com/3th1nk/mammoth/internal/store"
 )
 
-// dd pathway + compressed library image (docs/09「镜像直写通路」): the
+// dd pathway + compressed library image (docs/04-install-spec.md §5.45): the
 // resolution must carry the UNCOMPRESSED digest/span (the face the runtime's
 // write-stream hash and read-back see), reject a declared format conflicting
 // with the sniffed compression, and inherit the format when the spec omits

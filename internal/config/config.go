@@ -238,7 +238,7 @@ type Config struct {
 	// requires (the proxy's --wol-token).
 	PXEWoLProxyToken string
 	// PXEEnroll turns on the zero-registration entry (MAMMOTH_PXE_ENROLL,
-	// docs/09-roadmap.md): unknown MACs are offered the shared enrollment
+	// docs/11-pxe-walkthrough.md): unknown MACs are offered the shared enrollment
 	// payload — an alpine probe environment that scans /sys and reports
 	// into pending_machines. Needs the alpine NETBOOT tarball
 	// (MAMMOTH_PROBE_ALPINE_NETBOOT); usually enabled alongside PXEMode

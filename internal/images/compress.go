@@ -1,4 +1,4 @@
-// Compression facts for the artifact library (docs/09「镜像直写通路」):
+// Compression facts for the artifact library (docs/04-install-spec.md §5.45):
 // the library caches the REGISTERED bytes, but the dd runtime verifies the
 // UNCOMPRESSED stream that hits the disk (single-pass wget→gunzip→tee→
 // sha256sum, plus the read-back over the same bytes). A compressed

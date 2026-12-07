@@ -232,11 +232,11 @@ func serve(args []string) error {
 		// distro installer — the mammoth agent initramfs consumes the
 		// declarative spec directly and installs from the package pool.
 		agent.New("alpine"),
-		// The image-direct-write pathway (docs/09「镜像直写通路」slice 1):
+		// The image-direct-write pathway (docs/04-install-spec.md §5.45 slice 1):
 		// the same agent carrier streams a pre-built whole-disk image onto
 		// the target — the spec's distro key IS the pathway switch.
 		dd.New("dd"),
-		// The bootc/OCI install pathway (docs/09-roadmap.md 下一阶段 16):
+		// The bootc/OCI install pathway (docs/adr/0004):
 		// the agent pulls the declared OCI image and runs bootc install
 		// to-disk inside a container of that image — same agent carrier,
 		// the image owns the disk layout.
@@ -389,7 +389,7 @@ func serve(args []string) error {
 			// the default interface, so offer a directed one (config.go).
 			BroadcastAddr: net.ParseIP(cfg.PXEBroadcastAddr),
 			// Persist firmware observations (DHCP option 93) into the machine
-			// record — docs/08-data-model.md machines, roadmap next phase.
+			// record — docs/08-data-model.md machines (PXE observation).
 			// Inline on the DHCP read path: short timeout, never blocks long.
 			OnObserve: func(mac string, arch netboot.Arch) {
 				octx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
@@ -403,7 +403,7 @@ func serve(args []string) error {
 				default:
 					// Unknown MAC: the sighting itself is the machine's first
 					// trace — pending_machines is the zero-registration ledger
-					// (docs/09-roadmap.md). Firmware accumulates even before
+					// (docs/11-pxe-walkthrough.md). Firmware accumulates even before
 					// the enrollment probe has ever booted.
 					created, terr := pendingRepo.TouchByMAC(octx, mac, string(arch))
 					if terr != nil {
@@ -496,7 +496,7 @@ func serve(args []string) error {
 		}()
 	}
 
-	// Zero-registration enrollment (docs/09-roadmap.md): one shared alpine
+	// Zero-registration enrollment (docs/11-pxe-walkthrough.md): one shared alpine
 	// probe tree for every unknown MAC, built at startup when enabled.
 	// Building is synchronous and failures are fatal — a half-built tree
 	// would strand machines inside a probe they can never report from, and
@@ -599,7 +599,7 @@ func serve(args []string) error {
 		go func() { _ = dispatcher.Run(ctx) }()
 
 		// Image artifact fetch: content-addressed, sha256-gated
-		// (docs/09-roadmap.md 下一阶段 6). Single worker, like the
+		// (docs/04-install-spec.md §4.1). Single worker, like the
 		// dispatcher and the reaper.
 		fetcher := &images.Fetcher{
 			Repo:            imageRepo,
@@ -621,7 +621,7 @@ func serve(args []string) error {
 			CanonicalDistro: renderReg.CanonicalDistro,
 		}
 		go func() { _ = scanner.Run(ctx) }()
-		// Compression-facts backfill (docs/09「镜像直写通路」库镜像压缩识别):
+		// Compression-facts backfill (docs/04-install-spec.md §5.45 库镜像压缩识别):
 		// ready rows that predate format detection get one pass at boot —
 		// a legacy compressed dd image without its uncompressed digest would
 		// resolve into a spec the runtime can never verify. Off-ground

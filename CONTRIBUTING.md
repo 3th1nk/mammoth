@@ -31,6 +31,10 @@
   不要手改 `internal/api/gen/` 下的任何文件。
 - 设计文档放 `docs/`(编号序列,见 [docs/README.md](docs/README.md));
   厂商与发行版兼容矩阵放 `docs/compat/`;真机回归清单放 `docs/runbooks/`。
+- **方向性决策**(评估后采纳 / 不做 / 搁置,含重开条件)落 `docs/adr/`——
+  一条决策一个文件、编号单调递增,格式见 [docs/adr/README.md](docs/adr/README.md);
+  路线图(docs/09)只保留 Now / Next / Later,已交付明细归
+  docs/delivered-ledger.md,遗留真机验证归 docs/runbooks/verification-backlog.md。
 - **设计动机一律用通用工程语言表达**。引用公开技术(kickstart / preseed /
   autoinstall / unattend / Redfish / IPMI)属正常引用;Ironic / Tinkerbell /
   Metal3 / cloud-init 等先例项目在设计文档中作为先例引用是加分项。

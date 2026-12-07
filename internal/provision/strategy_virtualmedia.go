@@ -34,7 +34,7 @@ func (s *virtualMediaStrategy) prepare(ctx context.Context, b *bootSession) erro
 	// can never shadow a boot image).
 	mediaFile := filepath.Join("boot", fmt.Sprintf("boot-%s.iso", ictx.Token))
 	mediaURI := mediaURIFor(e.MediaBaseURI, mediaFile)
-	// The dd pathway (docs/09「镜像直写通路」) has no distro ISO to repack: the
+	// The dd pathway (docs/04-install-spec.md §5.45) has no distro ISO to repack: the
 	// boot ISO is the ALPINE STANDARD media + the agent overlay + the plan
 	// (the machine boots the agent initramfs from the BMC-mounted CD and
 	// streams the whole-disk image from the engine's HTTP face). The tool
@@ -44,7 +44,7 @@ func (s *virtualMediaStrategy) prepare(ctx context.Context, b *bootSession) erro
 	// The image-mode pathways (dd / bootc) have no distro ISO to repack:
 	// the boot ISO is the ALPINE STANDARD media + the agent overlay + the
 	// plan. bootc additionally needs the extended pool unconditionally —
-	// podman IS the pathway's hard prerequisite (docs/09-roadmap.md 下一阶段 16).
+	// podman IS the pathway's hard prerequisite (docs/adr/0004).
 	isDD := b.Spec.Image.Distro == "dd"
 	isBootc := b.Spec.Image.Distro == "bootc"
 	var err error

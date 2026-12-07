@@ -115,7 +115,7 @@ type Server struct {
 	Deps
 }
 
-// Enrollment is the zero-registration surface (docs/09-roadmap.md): the
+// Enrollment is the zero-registration surface (docs/11-pxe-walkthrough.md): the
 // shared boot tree descriptor (Token fixed "enroll"; Extra carries the file
 // grants the enroll-file endpoint serves) plus the token the report
 // endpoint expects.

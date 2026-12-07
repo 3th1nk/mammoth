@@ -1,5 +1,5 @@
 // Package dd implements the OSDriver for image-direct-write installs
-// (roadmap「镜像直写通路」, docs/09): the machine boots the agent initramfs
+// (docs/04-install-spec.md §5.45): the machine boots the agent initramfs
 // (docs/12, third payload — same alpine netboot tarball + apkovl overlay as
 // the alpine pilot and the windows apply-image path) and streams a
 // pre-built whole-disk image onto the target device (wget | gunzip | tee |

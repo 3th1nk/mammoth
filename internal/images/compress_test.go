@@ -13,7 +13,7 @@ import (
 	"github.com/ulikunitz/xz"
 )
 
-// Compression facts (docs/09「镜像直写通路」): magic-byte sniffing plus the
+// Compression facts (docs/04-install-spec.md §5.45): magic-byte sniffing plus the
 // uncompressed digest the dd runtime verifies. Pure unit — no PG.
 
 func writeFile(t *testing.T, dir, name string, build func(*os.File) error) string {

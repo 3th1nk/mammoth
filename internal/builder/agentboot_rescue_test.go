@@ -1,7 +1,6 @@
 package builder
 
-// The agent runtime's rescue payload (docs/07-bmc.md §6.5, roadmap 下一阶段
-// 11): the dispatch branches on MAMMOTH_RESCUE before the declarative
+// The agent runtime's rescue payload (docs/07-bmc.md §6.5): the dispatch branches on MAMMOTH_RESCUE before the declarative
 // install chain — no install steps run in rescue mode; sshd comes from the
 // staged pool, the operator's keys land in root's authorized_keys, and the
 // runtime reports rescue-ready then opens the console shell WITHOUT
@@ -54,7 +53,7 @@ func TestRuntimeRescueDispatch(t *testing.T) {
 	}
 }
 
-// The agent runtime's bootc payload (docs/09-roadmap.md 下一阶段 16): the
+// The agent runtime's bootc payload (docs/adr/0004): the
 // dispatch branches on MAMMOTH_BOOTC after dd — podman from the pool, pull,
 // then bootc install to-disk inside the image's own container (bootc's
 // documented shape); keys ride --root-ssh-authorized-keys; the report is

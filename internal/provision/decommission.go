@@ -1,7 +1,6 @@
 package provision
 
-// The decommission flow (docs/07-bmc.md §6.6, docs/09-roadmap.md 下一阶段
-// 18): the machine lifecycle's terminal orchestration — every drive NIST
+// The decommission flow (docs/07-bmc.md §6.6): the machine lifecycle's terminal orchestration — every drive NIST
 // 800-88 erased, the evidence captured (what was erased with which
 // controller mechanism, what the machine looked like at retirement), then
 // the retired terminal state. Pure capability composition: DriveEraser /

@@ -1,6 +1,6 @@
 package netboot
 
-// The address-service observer's three signals (docs/09-roadmap.md「装机网
+// The address-service observer's three signals (docs/operations.md §4.5.0「装机网
 // 段地址服务可观测」): discover-repeat fires the root-cause line at the
 // threshold; an addressing REQUEST clears the state (healthy contrast);
 // the installed-orphan arms after the terminal note and attributes to the

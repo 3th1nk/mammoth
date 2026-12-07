@@ -1,6 +1,6 @@
 package nocloud
 
-// NoCloud seed rendering (roadmap「镜像直写通路」slice 2, shared by the
+// NoCloud seed rendering (docs/04-install-spec.md §5.45 slice 2, shared by the
 // image-consuming pathways — dd direct-write and bootc OCI install):
 // identity/network/access intent lands as a cloud-init seed on a CIDATA
 // partition the runtime appends after the image lands — the image boots its

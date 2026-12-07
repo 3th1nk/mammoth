@@ -235,7 +235,7 @@ func (s *Server) CreateJob(ctx context.Context, request gen.CreateJobRequestObje
 	if err := s.validateRamdiskBatch(ctx, machineIDs, actionRaw); err != nil {
 		return nil, err
 	}
-	// Address-starvation preflight (docs/09-roadmap.md「装机网段地址服务
+	// Address-starvation preflight (docs/operations.md §4.5.0「装机网段地址服务
 	// 可观测」layer 3): PXE installs without a DECLARED network get a
 	// non-blocking warning when the machine's MAC sighted recent
 	// address-starvation on its segment (the edge marker or the engine's
@@ -940,7 +940,7 @@ func validateInstallSpec(spec *gen.InstallSpec) error {
 		return verr("SCHEMA_INVALID_SPEC", "image.distro must be declared explicitly")
 	}
 	// Image origin: a bare source URL or an artifact-library reference —
-	// exactly one (docs/09-roadmap.md 下一阶段 6). The id itself resolves
+	// exactly one (docs/04-install-spec.md §4.1). The id itself resolves
 	// against the library at submit (resolveImageRefs).
 	switch {
 	case spec.Image.Source == nil && spec.Image.Id == nil:
@@ -967,7 +967,7 @@ func validateInstallSpec(spec *gen.InstallSpec) error {
 		if keepKind != "" && disk.Wipe != nil && *disk.Wipe {
 			return verr("SCHEMA_INVALID_STORAGE", "disks[%d]: keep and wipe are mutually exclusive", i)
 		}
-		// The dd pathway (docs/09「镜像直写通路」) consumes the whole disk —
+		// The dd pathway (docs/04-install-spec.md §5.45) consumes the whole disk —
 		// the image carries its own partition table, so a bare wipe (no
 		// partitions, no keep) IS the declaration here.
 		if keepKind == "" && len(partitions) == 0 && spec.Image.Distro != "dd" {
@@ -1487,7 +1487,7 @@ func (s *Server) validateHeadlessShape(ctx context.Context, machineID string, sp
 }
 
 // validateFirmwareMatch gates the distro media's firmware range against the
-// machine's observed PXE firmware (docs/09-roadmap.md, boot 策略门禁): a
+// machine's observed PXE firmware (docs/06-install-pipeline.md §6, boot 策略门禁): a
 // UEFI-only media (rocky10) handed to a BIOS-firmware machine fails at boot
 // — and only at boot, possibly a batch sibling already wiped — so the
 // submission rejects it instead. No observation → no gate: the check never

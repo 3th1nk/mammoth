@@ -1,5 +1,4 @@
-// Package bootc renders the bootc/OCI install pathway (docs/09-roadmap.md
-// 下一阶段 16): the spec's distro key IS the pathway switch — the agent
+// Package bootc renders the bootc/OCI install pathway (docs/adr/0004): the spec's distro key IS the pathway switch — the agent
 // runtime pulls the declared OCI image and runs `bootc install to-disk`
 // inside a container of that image (bootc's documented install shape: the
 // command must run from the image being installed). bootc owns the disk
@@ -34,7 +33,7 @@ func (d *Driver) SupportedArchs() []render.Arch {
 
 func (d *Driver) Family() string { return "bootc" }
 
-// UserFacing: the pathway is FROZEN (docs/09-roadmap.md 下一阶段 16 复议
+// UserFacing: the pathway is FROZEN (docs/adr/0004 复议
 // 定案) — submissions are refused at validateBootc with a pointer back to
 // the dd pathway, so client surfaces must not offer it as a selectable
 // distro. Reopening the pathway = deleting this method; clients pick the

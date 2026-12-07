@@ -127,7 +127,7 @@ type Options struct {
 	// embedders).
 	TaskFor func(mac string) string
 	// EnrollEligible, when set, admits sighted-but-unregistered MACs to the
-	// pool lease gate: the zero-registration entry (docs/09-roadmap.md,
+	// pool lease gate: the zero-registration entry (docs/11-pxe-walkthrough.md,
 	// docs/13-headless-design.md §3.1) on address-authority deployments.
 	// Without a site DHCP, strict UEFI ROMs refuse the proxy offer (lease
 	// and boot information must arrive in one packet), so pool mode must

@@ -686,7 +686,7 @@ func (r *MachineRepo) HasMAC(ctx context.Context, mac string) (bool, error) {
 }
 
 // SetPXEObservation seeds the PXE observation columns directly, by machine
-// id — the claim path (docs/09-roadmap.md): a freshly registered machine
+// id — the claim path (docs/11-pxe-walkthrough.md): a freshly registered machine
 // has no hardware view yet, so the pending sighting's facts are attached
 // explicitly. NULL arguments leave the existing value untouched.
 func (r *MachineRepo) SetPXEObservation(ctx context.Context, id string, firmware *string, seen *time.Time) error {

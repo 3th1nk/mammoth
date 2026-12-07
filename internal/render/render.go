@@ -602,7 +602,7 @@ type InstallInputs struct {
 	Hostname    string
 	ImageSource string // installer image URL (distro ISO; dd: whole-disk image URL)
 	// ImageChecksum/ImageFormat carry the dd pathway's image facts
-	// (docs/09「镜像直写通路」): checksum is the UNCOMPRESSED image's sha256
+	// (docs/04-install-spec.md §5.45): checksum is the UNCOMPRESSED image's sha256
 	// (the write verification compares the stream that hit the disk),
 	// format is raw | raw.gz (busybox gunzip inline). Empty for iso distros.
 	ImageChecksum string
@@ -826,8 +826,7 @@ func PXESupport(d OSDriver) SupportLevel {
 }
 
 // FirmwareSupport declares which client firmware a distro's install media
-// can boot (docs/08-data-model.md machines.pxe_firmware, docs/09-roadmap.md
-// boot 策略门禁).
+// can boot (docs/08-data-model.md machines.pxe_firmware, docs/06-install-pipeline.md §6 boot 策略门禁).
 type FirmwareSupport string
 
 const (

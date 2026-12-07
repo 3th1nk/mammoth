@@ -1,6 +1,6 @@
 package builder
 
-// The dd pathway's container smoke (roadmap「镜像直写通路」slice ③ closure,
+// The dd pathway's container smoke (docs/04-install-spec.md §5.45 slice ③ closure,
 // transport layer): the runtime's dd_image runs inside an alpine container —
 // busybox wget streaming over HTTP, tee-to-target, sha256sum of the written
 // bytes, gzip CRC and the pipeline-fail path are the behaviors unit

@@ -1,7 +1,6 @@
 package api
 
-// BIOS baseline profiles (docs/07-bmc.md §6.2, docs/09-roadmap.md 下一阶段
-// 13): named declarative attribute sets above the BiosSetter single-machine
+// BIOS baseline profiles (docs/07-bmc.md §6.2): named declarative attribute sets above the BiosSetter single-machine
 // write — the drift inspection's reference, the batch apply's payload
 // source. Pure capability composition: no new BMC face; the two-stage
 // confirmation contract applies to the apply fanout unchanged.

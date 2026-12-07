@@ -1,7 +1,6 @@
 package provision
 
-// The post-install acceptance report (docs/06-install-pipeline.md §5,
-// docs/09-roadmap.md 下一阶段 12): the freshly installed system's collected
+// The post-install acceptance report (docs/06-install-pipeline.md §5): the freshly installed system's collected
 // facts held against the declared intent — the evidence face the six-stage
 // pipeline ends with. Evidence, never a gate: a mismatched check degrades
 // the verdict (surfaced as an event and persisted for the read face), the

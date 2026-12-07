@@ -533,7 +533,7 @@ func validateStorageExtras(spec *installSpecView) error {
 	return validateLvmShape(spec)
 }
 
-// validateDD enforces the image-direct-write contract (docs/09「镜像直写通路」
+// validateDD enforces the image-direct-write contract (docs/04-install-spec.md §5.45
 // slice 1): distro "dd" consumes one whole target disk with a pre-built
 // image, so every intent block that presumes an installer running on the
 // machine is an honest 422 — firstboot intent rides the NoCloud seed in
@@ -587,8 +587,7 @@ func validateDD(spec *installSpecView) error {
 }
 
 // validateBootc: the bootc/OCI pathway is FROZEN (2026-11-06 复议定案:
-// 无需求触发/目标场景错位/部署前置重一个量级 — docs/09-roadmap.md 下一阶段
-// 16). Submissions are refused at the door; the rendering payload stays in
+// 无需求触发/目标场景错位/部署前置重一个量级 — docs/adr/0004). Submissions are refused at the door; the rendering payload stays in
 // tree (render/bootc, the agent's fourth payload) so a reopening — a real
 // customer holding an OCI OS image pipeline — is a revert of this gate plus
 // the contract checks from history, not a rewrite. 镜像派需求由 dd 整盘镜像
@@ -600,7 +599,7 @@ func validateBootc(spec *installSpecView) error {
 	return classifiedErr("SCHEMA_INVALID_SPEC", false,
 		"the bootc/OCI pathway is frozen and not accepting submissions — "+
 			"reopening requires a real customer with an OCI OS image pipeline "+
-			"(docs/09-roadmap.md 下一阶段 16); image-based delivery is served "+
+			"(docs/adr/0004); image-based delivery is served "+
 			"by the dd pathway (distro=dd)")
 }
 
@@ -2577,7 +2576,7 @@ func (e *Executor) verifyReady(ctx context.Context, task *store.Task, job *store
 							}
 						}
 						// Post-install acceptance report (docs/06-install-pipeline.md
-						// §5, docs/09-roadmap.md 下一阶段 12): the collected facts held
+						// §5): the collected facts held
 						// against the declared intent — the pipeline's evidence face.
 						// NEVER a gate: a mismatch degrades the verdict, the task
 						// outcome stays the bond/LVM checks' business above.

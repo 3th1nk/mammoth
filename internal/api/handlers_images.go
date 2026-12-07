@@ -13,7 +13,7 @@ import (
 	"github.com/3th1nk/mammoth/internal/store"
 )
 
-// Image artifact library (docs/09-roadmap.md 下一阶段 6): registrations +
+// Image artifact library (docs/04-install-spec.md §4.1): registrations +
 // the fetch worker's row states. Handlers are thin; the download lives in
 // internal/images.
 
@@ -193,7 +193,7 @@ func (s *Server) resolveImageRefs(ctx context.Context, specRaw json.RawMessage) 
 	}
 	img["checksum"] = "sha256:" + im.SHA256
 	delete(img, "id")
-	// The dd pathway (docs/09「镜像直写通路」) streams from the MACHINE, not
+	// The dd pathway (docs/04-install-spec.md §5.45) streams from the MACHINE, not
 	// the engine: source must be an http(s) URL the machine can reach — this
 	// route. Every other consumer (installers, media assembly) reads the
 	// engine-local cache path.
@@ -234,7 +234,7 @@ func (s *Server) resolveImageRefs(ctx context.Context, specRaw json.RawMessage) 
 }
 
 // FetchImageFile serves the cached image file to the STREAMING MACHINE
-// (docs/09「镜像直写通路」): the dd pathway's runtime pulls the whole-disk
+// (docs/04-install-spec.md §5.45): the dd pathway's runtime pulls the whole-disk
 // image over HTTP from this engine — the resolveImageRefs dd branch rewrites
 // spec.image.source to this route's URL. Same trust model as the netboot
 // file trees (the provisioning L2 is the boundary; no bearer token), same

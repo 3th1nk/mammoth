@@ -7,8 +7,7 @@ import (
 	"time"
 )
 
-// ImageRepo stores the registered image artifacts (docs/09-roadmap.md
-// 下一阶段 6): a distro ISO's source URL, its mandatory sha256 gate, and the
+// ImageRepo stores the registered image artifacts (docs/04-install-spec.md §4.1): a distro ISO's source URL, its mandatory sha256 gate, and the
 // local cache state. The download itself lives in internal/images (the
 // fetch worker); this repo is the row truth the API and the fetcher share.
 type ImageRepo struct{ db *sql.DB }
@@ -21,7 +20,7 @@ func NewImageRepo(db *sql.DB) *ImageRepo { return &ImageRepo{db: db} }
 // same bytes were registered twice).
 //
 // Format/RawSHA256/RawSizeBytes describe the dd pathway's compression facts
-// (docs/09「镜像直写通路」): SHA256/SizeBytes gate and span the REGISTERED
+// (docs/04-install-spec.md §5.45): SHA256/SizeBytes gate and span the REGISTERED
 // bytes (the compressed file), while the runtime verifies the UNCOMPRESSED
 // stream — RawSHA256/RawSizeBytes carry that face when the cache file is
 // gzip/xz (Format raw.gz/raw.xz). Format ” means undetected (pre-detection
@@ -123,7 +122,7 @@ func (r *ImageRepo) SetDetected(ctx context.Context, id, distro, version string)
 }
 
 // SetDetectedFormat lands the compression facts the fetch worker sniffed and
-// hashed out of the cache file (docs/09「镜像直写通路」): format plus the
+// hashed out of the cache file (docs/04-install-spec.md §5.45): format plus the
 // uncompressed digest/byte span the dd runtime verifies against. Unlike
 // SetDetected these have no registrant face — the bytes are the only truth —
 // so they overwrite wholesale (a re-detect after a cache change re-lands).

@@ -138,7 +138,7 @@ func TestBuildAcceptanceReport(t *testing.T) {
 	}
 }
 
-// The bootc/OCI pathway is frozen (docs/09-roadmap.md 下一阶段 16 复议定案):
+// The bootc/OCI pathway is frozen (docs/adr/0004 复议定案):
 // distro=bootc submissions are refused at the door with the reopening
 // condition; the rendering payload stays in tree for that eventual revert.
 func TestBootcFrozenRefusesSubmission(t *testing.T) {

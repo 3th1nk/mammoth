@@ -1,6 +1,6 @@
 package provision
 
-// The dd pathway's submit gates (docs/09「镜像直写通路」slice 1): the dry-run
+// The dd pathway's submit gates (docs/04-install-spec.md §5.45 slice 1): the dry-run
 // shares the executor's parse surface, so every honest 422 lands here too.
 
 import (

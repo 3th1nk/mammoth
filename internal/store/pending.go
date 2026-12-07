@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// PendingRepo owns the pending_machines table (docs/09-roadmap.md,
+// PendingRepo owns the pending_machines table (docs/11-pxe-walkthrough.md,
 // zero-registration entry): machines that announced themselves over PXE but
 // are not registered yet. Two feeders write here — the PXE responder
 // (firmware observations for unknown MACs, via MachineRepo.ObservePXE's

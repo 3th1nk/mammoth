@@ -1,6 +1,6 @@
 package builder
 
-// The agent runtime's dd payload (roadmap「镜像直写通路」slice 1): the
+// The agent runtime's dd payload (docs/04-install-spec.md §5.45 slice 1): the
 // dispatch branches on MAMMOTH_DD_MODE before the declarative install chain,
 // and dd_image streams wget → gunzip → tee(disk) → sha256sum — single pass,
 // checksum verified on the bytes that hit the disk (pipefail makes every

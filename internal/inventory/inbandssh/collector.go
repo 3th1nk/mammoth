@@ -131,7 +131,7 @@ type SystemFacts struct {
 	Hostname string `json:"hostname,omitempty"`
 	Kernel   string `json:"kernel,omitempty"`
 	// Cmdline is /proc/cmdline — the boot chain's own words (ubuntu26
-	// confirmation-gate forensics read this; docs/09-roadmap.md 下一阶段 12).
+	// confirmation-gate forensics read this).
 	Cmdline  string `json:"cmdline,omitempty"`
 	Timezone string `json:"timezone,omitempty"`
 	OS       string `json:"os,omitempty"`

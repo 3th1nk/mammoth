@@ -1,5 +1,5 @@
 // Package images fetches registered artifacts into the content-addressed
-// cache (docs/09-roadmap.md 下一阶段 6): one download at a time
+// cache (docs/04-install-spec.md §4.1): one download at a time
 // (bandwidth-bound anyway), sha256-gated, deduped by digest. The worker is
 // a sweep like the webhook dispatcher — rows in fetching state are claimed
 // by an in-process set, so a process restart re-claims whatever was
@@ -172,7 +172,7 @@ func (f *Fetcher) process(ctx context.Context, im *store.Image) {
 
 // landFormat sniffs the cache file's compression and, for gzip/xz, streams
 // one decompress pass to record the uncompressed digest + byte span — the
-// face the dd runtime verifies (docs/09「镜像直写通路」). Detection is a
+// face the dd runtime verifies (docs/04-install-spec.md §5.45). Detection is a
 // 6-byte read; the pass costs CPU only on compressed artifacts (dd delivery
 // formats raw.gz/raw.xz), never on ISO media or uncompressed images. Shared
 // by the fetch worker and the directory scanner.
@@ -211,7 +211,7 @@ func landFormat(ctx context.Context, repo *store.ImageRepo, im *store.Image, pat
 }
 
 // BackfillFormats lands compression facts on ready rows that predate the
-// detection (docs/09「镜像直写通路」库镜像压缩识别, migration 00016): one
+// detection (docs/04-install-spec.md §5.45 库镜像压缩识别, migration 00016): one
 // pass at boot — rows already carrying a format skip for an open+6-byte
 // read, and rows without a cache file stay the scanner's business. Without
 // this a legacy compressed dd image would resolve into a spec the runtime

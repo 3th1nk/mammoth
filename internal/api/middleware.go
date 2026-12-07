@@ -48,7 +48,7 @@ func BearerAuth(token string) gin.HandlerFunc {
 			c.FullPath() == "/api/v1/images/:id/file":
 			// Machine-facing surface: the task token in the path is the
 			// credential (docs/06-install-pipeline.md §2.1, §3.3). The dd
-			// image file route (docs/09「镜像直写通路」) joins the same trust
+			// image file route (docs/04-install-spec.md §5.45) joins the same trust
 			// model — the provisioning L2 is the boundary, and the image id
 			// in the spec snapshot is what names the bytes. The bmcweb
 			// session route validates its own token (?token= or bearer)

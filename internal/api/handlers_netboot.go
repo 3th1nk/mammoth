@@ -61,7 +61,7 @@ func (s *Server) GetNetbootScript(ctx context.Context, request gen.GetNetbootScr
 		}
 	}
 	if e == nil {
-		// Zero-registration entry (docs/09-roadmap.md): when enrollment is
+		// Zero-registration entry (docs/11-pxe-walkthrough.md): when enrollment is
 		// on, an unknown MAC is offered the shared probe payload and reports
 		// itself into pending_machines; otherwise fall through to disk.
 		if s.Enroll != nil {
@@ -453,7 +453,7 @@ func kitFingerprint(root string) (string, error) {
 // (netboot_entries) plus enroll-eligible MACs (pending sightings no
 // registered machine owns), in the exact shapes the edge's ManifestGate
 // gates on — the decision stays on the engine, the execution rides the
-// edge (docs/09-roadmap.md edge-pool). ETag = sha256(body); edges poll on
+// edge (docs/operations.md §4.5.0 edge-pool). ETag = sha256(body); edges poll on
 // their kit-sync ticker, so an unchanged manifest costs one hash.
 type poolManifest struct {
 	Armed  []poolManifestEntry `json:"armed"`
@@ -584,7 +584,7 @@ func (s *Server) ObservePXEClient(c *gin.Context) {
 		return
 	}
 	payload := map[string]any{"firmware": body.Firmware, "source": "edge"}
-	// Address-starvation marker (docs/09-roadmap.md「装机网段地址服务可
+	// Address-starvation marker (docs/operations.md §4.5.0「装机网段地址服务可
 	// 观测」layer 2): the edge counted ≥N DISCOVERs from this MAC with no
 	// addressing REQUEST — the provisioning segment's site DHCP is silent
 	// for it. The event is the aggregation feed (submit-side preflight

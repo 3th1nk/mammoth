@@ -1,6 +1,6 @@
 package api
 
-// The dd pathway's image-library integration (docs/09「镜像直写通路」):
+// The dd pathway's image-library integration (docs/04-install-spec.md §5.45):
 // resolveImageRefs rewrites distro=dd specs' image.id into the machine-face
 // HTTP URL (the machine streams from the engine, not the engine-local path
 // the installers consume), and the file endpoint gates on state=ready with

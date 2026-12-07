@@ -720,7 +720,7 @@ func (r *JobRepo) paginateTasks(ctx context.Context, where []string, args []any,
 
 // ResetForRetry re-arms a failed/interrupted task for another delivery: it
 // goes back to pending with ownership cleared; the stage index is preserved
-// so retry re-enters at the last stage (docs/09-roadmap.md: 可重试).
+// so retry re-enters at the last stage (docs/02-architecture.md §2: 可重试).
 func (r *JobRepo) ResetForRetry(ctx context.Context, taskID string) error {
 	res, err := r.db.ExecContext(ctx, `
 		UPDATE tasks SET

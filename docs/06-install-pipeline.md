@@ -194,7 +194,7 @@ iPXE    ──HTTP GET /netboot/files/<token>/…──▶ kernel/initrd(+modloo
   keep 组被擦(其 PV 盘被抢占)或挂载点不符 → `INSTALL_LVM_MISMATCH`(可重试);
   无 lvm2/采集缺 LVM 段 → `task.verify_ready_degraded` 降级;未声明的既有 VG
   不在核对范围(合同外);
-- **装后验收报告(acceptance report,roadmap 下一阶段 12)**:同一次带内采集
+- **装后验收报告(acceptance report,已交付;台账见 docs/delivered-ledger.md)**:同一次带内采集
   的结果对照声明意图出验收报告——**证据面,永不门禁**(任务成败仍是上面
   bond/LVM 核验的事)。检查项只在"有声明"时产出(不发明证据):
   `system_facts`(采集 `===SYS===` 段:host/kernel//proc/cmdline/timezone/
@@ -245,7 +245,7 @@ type OSDriver interface {
   路径。
 - 可选能力 `UserFacingDriver{UserFacing() bool}`(缺省 true,2026-11-16):
   声明该驱动是否作为**可选发行版**出现在客户端表面(console 装机向导的
-  发行版下拉)——冻结通路(bootc,docs/09 下一阶段 16 复议定案)与暂无
+  发行版下拉)——冻结通路(bootc,docs/adr/0004 复议定案)与暂无
   客户端表单形态的通路(alpine agent,docs/12)标 false 退出:驱动保持
   注册、API 提交不受影响,仅 `GET /api/v1` 的 `distros[].user_facing=false`
   提示集成方过滤;重开 = 删方法,客户端按标记自愈、无需改码。

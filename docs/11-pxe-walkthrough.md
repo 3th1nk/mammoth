@@ -131,7 +131,7 @@ kernel,全是发往 siaddr/ExternalURL 的单播,路由可达 + 防火墙放行�
    分支)。giaddr 原样回显(RFC 2131 §4.3.1)。
 
 > relay 路径已按协议实现并有单测钉住应答地址与 giaddr 回显;**真机 relay
-> 拓扑尚未回归**(见 roadmap 的 PXE 真机矩阵余项)。qemu 验证可用网桥 +
+> 拓扑尚未回归**(见 runbooks/verification-backlog.md)。qemu 验证可用网桥 +
 > dnsmasq 做 relay 模拟(scripts/pxe-dev 同型)。
 
 **当前最稳的跨 VLAN 拓扑**:mammoth 多网卡,每个装机 VLAN 插一条腿。

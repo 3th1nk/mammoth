@@ -24,7 +24,7 @@ Proxy DHCP 消息,RackN KB-00043 / RH Bugzilla #1809246)要求按机型固件
 | 1 | 同 L2 dnsmasq(IP 池)+ edge | BIOS | 默认 | 可用——iPXE re-DHCP 是 proxyDHCP 的参考客户端,主验证路径 | 四跳(DISCOVER OFFER→TFTP undionly→HTTP 脚本→kernel/initrd)全绿 → 任务 succeeded |
 | 2 | 同上 | UEFI x64 SB-off | `--uefi-nbp=ipxe` | 可用——裸 iPXE 绕开 grub2 缺陷 | 同上 |
 | 3 | 同上 | UEFI x64 SB-on | 默认(shim 链) | **预期失败**:grub2 不处理 Proxy DHCP | 抓到下方判别表 #1 签名 → 边界定案,写 compat |
-| 4 | relay 拓扑:helper 列表含 dnsmasq 与 edge 两处 | 1/2 已通过的固件 | 同 1/2 | giaddr 回程真机回归(roadmap 挂账项) | 同 1/2,且跨段无额外失败形态 |
+| 4 | relay 拓扑:helper 列表含 dnsmasq 与 edge 两处 | 1/2 已通过的固件 | 同 1/2 | giaddr 回程真机回归(verification-backlog.md 挂账项) | 同 1/2,且跨段无额外失败形态 |
 
 ## 失败形态判别(抓包四看 + 客户端屏幕错误码)
 
@@ -49,5 +49,5 @@ sighting 是"包没到"(helper 列表 / L2 归属 / 端口冲突),有 sighting �
 - 失败定案:SB-on + 不可控站点 DHCP 的边界已在 operations.md 共存节
   (行业定案 + 本地实证);不要在该组合上反复消耗排障时间——出路的优先
   级:谈判站点 DHCP 加 option 66/67 > vMedia 载体 > UefiHttp;
-- relay 项:实验 4 的结果回写 docs/11-pxe-walkthrough.md §4 与 roadmap
-  的真机 relay 回归挂账项。
+- relay 项:实验 4 的结果回写 docs/11-pxe-walkthrough.md §4 与
+  verification-backlog.md 的 relay 条目。

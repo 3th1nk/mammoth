@@ -21,7 +21,9 @@ Mammoth 是一个自包含的裸金属服务器安装/重装引擎:以 `{带外�
 | [06-install-pipeline.md](06-install-pipeline.md) | 安装流水线:介质策略、应答文件渲染、分区校验、发行版驱动 |
 | [07-bmc.md](07-bmc.md) | BMC 驱动层:统一带外资源模型、Redfish/IPMI 适配、兼容矩阵 |
 | [08-data-model.md](08-data-model.md) | 内部数据模型:表结构、索引、保留策略 |
-| [09-roadmap.md](09-roadmap.md) | 演进路线:已交付台账、下一阶段优先级、真机回归清单、dd 镜像封装规范与决策记录 |
+| [09-roadmap.md](09-roadmap.md) | 演进路线:立项依据、已交付索引、Now / Next / Later 三栏 |
+| [delivered-ledger.md](delivered-ledger.md) | 已交付台账:版本历史与 v1.x 交付明细(定案注记) |
+| [adr/](adr/README.md) | 架构决策记录(ADR):已评估并定案的方向性选择 |
 | [10-tech-stack.md](10-tech-stack.md) | 技术栈选型、决策记录、依赖树与仓库布局约定 |
 | [11-pxe-walkthrough.md](11-pxe-walkthrough.md) | PXE 导览:两条入门路径对比、完整引导接力链、零注册入门、跨网段/Relay |
 | [12-agent-initramfs.md](12-agent-initramfs.md) | agent initramfs 安装路径试点:动机、架构、qemu 双固件验证结论、后续边界 |
@@ -31,6 +33,7 @@ Mammoth 是一个自包含的裸金属服务器安装/重装引擎:以 `{带外�
 | [security-baseline.md](security-baseline.md) | 安全基线:鉴权、凭证加密、介质生命周期、审查余项 |
 | [compat/patterns.md](compat/patterns.md) | 跨厂商装机共性模式(P1 控制器卷名/P2 DHCP 竞态/P3 参数截断…)——新机型/新方言自查清单 |
 | [runbooks/test-baselines.md](runbooks/test-baselines.md) | 整机回归基线:主流服务器镜像矩阵/镜像类型×载体法则/寻址核对单/通过标准 |
+| [runbooks/verification-backlog.md](runbooks/verification-backlog.md) | 验证挂账清单:已交付项的遗留真机验证(路线图「验证挂账清账」的跟踪面) |
 | [related-work.md](related-work.md) | 与 Ironic/Metal3/Tinkerbell/Pixiecore 的对照与借鉴 |
 | [compat/](compat/README.md) | 厂商兼容矩阵(huawei 实录)与发行版支持矩阵(distros) |
 | [runbooks/](runbooks/) | 真机回归操作清单(按方言;ubuntu22 首篇) |

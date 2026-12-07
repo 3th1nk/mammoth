@@ -213,14 +213,13 @@ iPXE 脚本),默认关闭。启用清单:
      `v3.22/releases/x86_64/alpine-extended-3.22.5-x86_64.iso`(~1.2G)。
    - **镜像直写(dd)专属**:CIDATA 槽契约要求镜像封装时自带分区表 +
      ≥16MiB 的尾部槽分区(最后一个分区,agent 运行时 mkfs.vfat 覆盖写入
-     NoCloud seed)——见 docs/09「镜像直写通路」封装规范。dd 走 **vMedia
+     NoCloud seed)——见 docs/04 §5.45.1 封装规范。dd 走 **vMedia
      载体时**还要 `MAMMOTH_PROBE_ALPINE_ISO`(alpine standard ISO 作引导
      介质挂 BMC),且工具池为必配(seed 注入 / raw.xz 都出自它)——双载体
      (虚拟介质 / PXE)均依赖 extended 池,无池部署时 dd 仅在「无 seed
      意图且 format=raw/raw.gz」组合下可用。
    - **bootc/OCI 通路专属**(**通路已冻结,v1.4.2 起提交入口关闭——
-     distro=bootc 提交即拒;以下池要求仅在重开时生效**,roadmap 下一阶段
-     16):extended 池为**硬性必配**——agent `apk add podman` 是通路前提(boot 行无条件携带
+     distro=bootc 提交即拒;以下池要求仅在重开时生效**,docs/adr/0004):extended 池为**硬性必配**——agent `apk add podman` 是通路前提(boot 行无条件携带
      alpine_repo;无池部署 bootc 不可用,任务失败错误点名本项)。注意
      extended ISO 的 /apks 是否携带 podman 按镜像版本核对:3.22 extended
      的 /apks 为 main 子集,podman 在 **community** 仓——若部署介质未
@@ -482,7 +481,7 @@ mammoth(承载网)+ 每装机 VLAN 一个 edge):
   仅在"ip helper 把 DISCOVER 转发给 edge + giaddr 回程"形态下成立:
   helper 列表逐点核对(漏配即 edge 全盲,客户端 PXE-E53),giaddr
   分支已实现、relay 真机回归未完成(docs/11-pxe-walkthrough.md §4,
-  roadmap 挂账项)。TFTP(69)/HTTP 是单播可路由,防火墙放行
+  runbooks/verification-backlog.md)。TFTP(69)/HTTP 是单播可路由,防火墙放行
   67/69/4011(UDP)与 8080(TCP)。
 - **kit 自动同步即资产分发**:引擎刷新引导资产后,各 VLAN edge 按
   5 分钟周期(ETag 协商,内容未变零下载)自动跟进,免手工逐段拷贝;
@@ -796,7 +795,7 @@ install→dd 直写全通)**
    断电,magic packet 无人收)——"网络唤醒"开了不等于 WoL 可用,
    两项必须同核;装机流程的引导证据窗口无总超时,WoL 失败后人工
    上电任务自愈(实测多轮)。
-6. **dd 直写的镜像契约**(docs/09 的运行面补充):镜像必须自带 GPT
+6. **dd 直写的镜像契约**(docs/04 §5.45.1 的运行面补充):镜像必须自带 GPT
    + 尾部 ≥16MiB CIDATA 槽分区,无槽镜像在 seed 注入处按契约拒绝
    (正确行为);bare-inline spec 无 size_bytes 时流哈希独立生效,
    IMAGE_BYTES=0 字面量已修(v1.4.21,零字节读回误报)。

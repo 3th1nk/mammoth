@@ -18,7 +18,7 @@ Tinkerbell 换用 agent 工作流哲学,Pixiecore 只做引导层。
 > **2026-11-17 增量**:RackShift(国内唯一开源裸金属平台)2023-12 起停更
 > 确认,国内服务端开源位空缺(§8.4);完整扫描见 §7、§8。
 
-## 借鉴清单(按 roadmap 对应)
+## 借鉴清单(按主题对应;行动项去向见 09-roadmap.md)
 
 1. **M7 PXE(已落地)**:Pixiecore(Apache-2.0,Go)的 **proxyDHCP** 模式
    ——不抢占现有 DHCP,旁路应答 PXE 客户端;"boot from API" 动态引导与
@@ -149,8 +149,9 @@ ubuntu late-commands 同步补容忍清除(双方言对称);
 (2026-09-18,docs/12-agent-initramfs.md)**——§1 的修正结论兑现:无方言
 路径直接消费声明式 spec,新发行版接入面收敛到"池可达 + 声明";后续新
 发行版优先评估 agent 路径,方言保留为兼容模式;
-④数据化 distro 签名(OSDriver → JSON)——已入 roadmap"下一阶段"
-第 3 项(跟随①定形态),与③联动评估。
+④~~数据化 distro 签名(OSDriver → JSON)~~ **评估后不采用(2026-09-18,
+[ADR-0001](adr/0001-typed-distro-registry-over-declarative-signatures.md))**——
+声明文件是假性降本。
 
 ## 6. Windows 装机机制对照(2026-09-19,windows2019 v1 落地前定向调研)
 
@@ -197,8 +198,8 @@ ubuntu late-commands 同步补容忍清除(双方言对称);
    方式相悖,维护成本(每版本×每驱动集×每语言)不适合个人/小团队维护的引擎;
    若未来有大客户诉求,可在 v2 层以"整盘镜像投放"作为一个 install 动作形态接入
    (agent 通路天然能 dd),不必改契约骨架。——**该预留点已立项**(2026-11-06,
-   roadmap「镜像直写通路」设计定稿:工控机 POC 诉求落地 + 业界 direct deploy
-   主线对齐,dd 运行时 = agent initramfs 第三 payload)。
+   [交付台账](delivered-ledger.md)「镜像直写通路」:工控机 POC 诉求落地 + 业界 direct deploy
+   主线对齐,dd 运行时 = agent initramfs 第三 payload;契约见 docs/04 §5.45)。
 3. **v1.x 的 Windows PXE 直接抄路线 B 的 wimboot 配方**:mammoth 已有 iPXE 二段链
    + netboot/files HTTP 树,wimboot 三件套(bootmgfw.efi/BCD/boot.wim)是纯文件
    服务,`windowsLayout` 家族扩展即可承载;BCD 的 MAC/架构差异化是主要工作量。
@@ -213,16 +214,17 @@ ubuntu late-commands 同步补容忍清除(双方言对称);
 
 ## 7. 竞品扫描(2026-11-07:开源引擎 2025-26 现状 + 商业功能面)
 
-> 2026-11-07 定向调研,产出 roadmap「下一阶段」第 11~19 项;本节沉淀
-> 结论与证据,行动项一律看 roadmap,此处不重复展开。
+> 2026-11-07 定向调研,产出 roadmap「下一阶段」第 11~19 项(旧编号,现去向见
+> 09-roadmap.md 的旧指针对照);本节沉淀结论与证据,行动项一律看 roadmap,
+> 此处不重复展开。
 
 ### 7.1 开源引擎 2025-2026 现状
 
 | 项目 | 最新 | 2025-26 关键动向 | 对 mammoth 的意义 |
 |------|------|-----------------|------------------|
-| MAAS | 3.7.x(2025-12) | BlueField-3 DPU 装机;**maas-agent EOL 回退 classic 架构**;Terraform provider 活跃;FDE 无原生支持 | 常驻 agent 路线被其自身放弃佐证:mammoth 的 agent 是 initramfs 载荷(用完即走)非常驻,不受此劫;Terraform provider 是 API-first 标配生态件(roadmap 14) |
-| Ironic | 2026.1 Gazpacho | 新增独立 `ironic-networking`(脱离 Neutron 直管交换机);VirtualMedia NFS/CIFS/SMB 自动探测;**servicing(装后免重装动作)成一等状态机路径**;固件更新走 UpdateService | servicing 风向支持动作面扩展思路;固件写路径(roadmap 15)是其标准范式 |
-| Metal3 | BMO v0.14.x | Redfish 快速检查模式;**Live Updates/Servicing**;HostFirmwareComponents/Settings CRD;HostClaim/HostDeployPolicy 新抽象 | HostClaim 与 mammoth 零注册 claim 同型,方向被验证;BIOS 基线巡检(roadmap 13)是其 HostFirmwareSettings 企业形态 |
+| MAAS | 3.7.x(2025-12) | BlueField-3 DPU 装机;**maas-agent EOL 回退 classic 架构**;Terraform provider 活跃;FDE 无原生支持 | 常驻 agent 路线被其自身放弃佐证:mammoth 的 agent 是 initramfs 载荷(用完即走)非常驻,不受此劫;Terraform provider 曾被视为 API-first 标配生态件(mammoth 评估后不做,ADR-0003) |
+| Ironic | 2026.1 Gazpacho | 新增独立 `ironic-networking`(脱离 Neutron 直管交换机);VirtualMedia NFS/CIFS/SMB 自动探测;**servicing(装后免重装动作)成一等状态机路径**;固件更新走 UpdateService | servicing 风向支持动作面扩展思路;固件写路径(roadmap Later·固件升级)是其标准范式 |
+| Metal3 | BMO v0.14.x | Redfish 快速检查模式;**Live Updates/Servicing**;HostFirmwareComponents/Settings CRD;HostClaim/HostDeployPolicy 新抽象 | HostClaim 与 mammoth 零注册 claim 同型,方向被验证;BIOS 基线巡检(mammoth 已交付)是其 HostFirmwareSettings 企业形态 |
 | Tinkerbell | CNCF Sandbox | tink/boots/smee 全部归档并入 monorepo;HookOS v0.22 + TUI 诊断面板提案 | 单二进制/组件做减法与 mammoth 路线一致;HookOS TUI 是 agent 调试体验参照 |
 | Sidero/Omni | Infra Providers | PXE→agent 模式自动注册;staged networking | 零注册入门的业界同型(方向验证) |
 | Foreman | 3.17(2025-12) | 季度节奏活跃 | 继续对照(模板与 lifecycle) |
@@ -234,40 +236,43 @@ ubuntu late-commands 同步补容忍清除(双方言对称);
 1. **装后 servicing 成为一等能力**——Ironic servicing 与 Metal3 Live Updates
    汇合成同一定义:装机引擎不结束于"装完",需对已装机器执行固件/配置/
    维护动作而免重装。mammoth 对应面:动作框架(erase_drives/bios 先例)
-   + rescue mode(roadmap 11)+ 生命周期收尾(roadmap 18)。
+   + rescue mode(已交付)+ 生命周期收尾(decommission,已交付)。
 2. **OS 交付镜像化(bootc)**——RHEL 10 Anaconda 新增 `bootc` kickstart
    指令:安装器直接从 OCI registry 拉容器镜像完成安装,bootloader 由容器
    内 bootc 自写;Ubuntu subiquity/Debian 未跟进,MAAS 未跟进。OS 交付物
    从"ISO+应答文件"变为"OCI 镜像+最小安装器",安装器退化成"分区+引导+
-   拉镜像"——与 mammoth agent 通路/dd 直写天然同构(roadmap 16)。
+   拉镜像"——与 mammoth agent 通路/dd 直写天然同构(mammoth 的 bootc 通路
+   已搁置,ADR-0004)。
 3. **固件即一等资源**——Redfish UpdateService 写路径已成 Ironic/Metal3
    标准范式;mammoth 只读 FirmwareInventory 之上的写路径是自然延伸
-   (roadmap 15),两段式确认契约沿 BIOS/ERASE 先例。
+   (roadmap Later·固件升级),两段式确认契约沿 BIOS/ERASE 先例。
 
 ### 7.3 商业功能面(差异化清单)
 
 - **Equinix Metal 2026-06-30 正式关停**,官方引导自托管迁移(Tinkerbell
   同源)——独立装机引擎的市场叙事获外部验证;
 - **rescue mode 是海外裸金属云标配**(Latitude.sh/phoenixNAP:内存 RAM OS
-  + SSH 修复),自研引擎普遍缺失——mammoth 全件已有,立项 roadmap 11;
+  + SSH 修复),自研引擎普遍缺失——mammoth 已交付;
 - **国内云厂商装机面**:华为云 BMS 重装 API(仅重装系统盘、数据盘不动)+
   私有镜像共享/导出 + 一键重置密码;腾讯黑石重装可自定义 RAID 级别;
   阿里云 EBM 批量主机名/自定义数据/实例诊断——均为云上形态,mammoth 的
   私有化面无对应义务,但"重装不动数据盘"的语义值得 spec 层留意;
 - **RackN/Digital Rebar**:Day 0/1/2 全生命周期宣传,decommission 是
-  重点环节——对应 roadmap 18;
+  重点环节——mammoth 的 decommission 已交付;
 - **信创**:麒麟 V10 服务器版与 openEuler 均为 anaconda/kickstart 系,
-  与 mammoth kickstart 方言同族(openEuler 驱动接入已立项,见 roadmap
-  第 9 项子条目),差的是逐发行版真机验证;
+  与 mammoth kickstart 方言同族(openEuler 驱动接入是带触发条件的候选,
+  见 roadmap Later),差的是逐发行版真机验证;
 - **GPU/AI 机群**:K8s-on-bare-metal(Meta/CoreWeave)主流化,机器管理层
   产品化(vCluster vMetal 等),装机速度/节点 bring-up 自动化 SLA 化;
-  MAAS 的 DPU 装机是同类风向——对应 P3 候选组(roadmap 19)。
+  MAAS 的 DPU 装机是同类风向——对应 roadmap Later(规模化与 GPU / DPU)。
 
 ### 7.4 行动清单
 
-全部落 roadmap 11~19 项(P1:rescue mode → 装后验收探针 → BIOS 基线
-巡检 → CLI/Terraform;P2:固件升级 → bootc → TPM-LUKS → 生命周期收尾;
-P3:批量扇出/GPU 探针/容量轮/DPU,条件触发)。本节不另立行动项。
+立项时全部落 roadmap 11~19 项(旧编号)。2026-12-07 的去向:P1 的 rescue
+mode / 装后验收探针 / BIOS 基线 / 生命周期收尾已交付,CLI/Terraform 评估后
+不做(ADR-0003);P2 的固件升级与 TPM-LUKS 是 Later 候选,bootc 搁置
+(ADR-0004);P3 的批量扇出/GPU 探针/容量轮/DPU 仍在 Later,条件触发。
+本节不另立行动项。
 
 ## 8. 竞品增量扫描(2026-11-17:特性面补扫 + GitHub 全量补扫)
 
@@ -275,7 +280,8 @@ P3:批量扇出/GPU 探针/容量轮/DPU,条件触发)。本节不另立行动�
 > (Digital Rebar/NVIDIA BCM/SUSE Elemental/Talos Omni/NetBox 生态/
 > 云厂商 BMS/数据中心 burn-in 实践/BMC 凭证轮换);②GitHub 装机相关
 > 热门项目全量补扫(同域漏网引擎 + 邻域生态 + 淘汰名单)。
-> 行动项落 roadmap 20~24,本节沉淀证据,不重复展开。
+> 立项时行动项落 roadmap 20~24(旧编号;现去向:burn-in 与 BMC 凭证轮换
+> 在 Next,发现规则与硬件画像自动标签在 Later),本节沉淀证据,不重复展开。
 
 ### 8.1 特性面增量(P1,纯既有能力组合)
 
@@ -284,13 +290,13 @@ P3:批量扇出/GPU 探针/容量轮/DPU,条件触发)。本节不另立行动�
 | 1 | 硬件老化/验收测试包(burn-in) | MAAS testing scripts 的"可执行"半边;数据中心实践上架必做 4~24h 老化([Zenlayer QC:普通机 ≥4h、GPU 机 24h](https://docs.console.zenlayer.com/welcome/bare-metal/best-practice/bare-metal-cloud-server-quality-control)),GPU 集群验收普遍含 burn-in([1Legion](https://1legion.com/burn-in-and-acceptance)) | 第 12 项验收探针只做了"只读采集"半边;ramdisk 探针是载荷载体(rescue/agent 同型),spec.scripts 前后置已有 | 机器级动作 run_diagnostics:agent 内存态跑 stress-ng/memtest/fio/(GPU 机型)nvidia-smi 压测,结果入 acceptance_reports 同表——与验收探针拼成"验收=采集+老化" |
 | 2 | BMC 凭证轮换动作 | DMTF 安全实践:per-BMC 唯一随机密码 + vault 驱动轮换,Redfish `ManagerAccount.Password` PATCH 是标准操作([Redfish 安全文](https://safeguard.sh/resources/blog/redfish-explained-dmtf-server-management-api-and-how-to-secure-your-bmc)、[华为 iBMC 官方同操作](https://support.huawei.com/enterprise/en/doc/EDOC1100266817/8d3a25ef/changing-the-bmc-administrator-account-and-password)) | credentials 只写永不回显已有;等保/信创合规是目标用户群刚需 | 动作 rotate_credential(新密码只写语义不变,两段式确认沿 BIOS/ERASE 先例);批量轮换走既有批量 job;注意改密后旧会话失效的任务时序 |
 | 3 | 发现规则/自动 claim 策略 | Foreman Discovery Rules、Metal3 HostDeployPolicy、DRP classification——"零注册之后不该停"三者共同验证 | 零注册 pending_machines→claim 已落地,但 claim 是人工的 | claim 规则(按 MAC 前缀/机型/固件底座匹配→自动升格+赋标签/BIOS profile),纯策略层不动契约 |
-| 4 | 硬件画像自动标签 | MAAS 按 commissioning 事实自动打 tag(XPath 匹配硬件)、DRP profile classification | batch-labels 已有,缺"按盘查事实规则自动打标" | 标签规则面(盘查 schema 简单谓词,如 gpu/nvme-raid/10gbe),是 GPU 机群分组扇出(roadmap 19)的天然前置 |
+| 4 | 硬件画像自动标签 | MAAS 按 commissioning 事实自动打 tag(XPath 匹配硬件)、DRP profile classification | batch-labels 已有,缺"按盘查事实规则自动打标" | 标签规则面(盘查 schema 简单谓词,如 gpu/nvme-raid/10gbe),是 GPU 机群分组扇出(roadmap Later·规模化)的天然前置 |
 
 ### 8.2 特性面增量(P2,条件触发)
 
 - **AI/GPU 机群 bring-up 模板**——[NVIDIA Base Command Manager](https://www.nvidia.com/en-us/data-center/base-command-manager)
   是 AI 机群装机标杆(软件镜像蓝图+驱动/CUDA+节点健康门禁+Slurm/K8s);
-  mammoth 不学平台面,组合既有件即可:GPU 探针(roadmap 19 已列)→ 增量 =
+  mammoth 不学平台面,组合既有件即可:GPU 探针(roadmap Later 已列)→ 增量 =
   GPU 健康面(ECC/温度)入盘查 → 8.1#1 老化包(GPU 压测)→ 驱动/CUDA 经
   package_source+scripts(已可达)→ 打包为可复用 bring-up 模板(8.1#4
   标签做分组)。装机速度 SLA 化是 AI 机群趋势,六阶段耗时统计已有数据基础。
@@ -320,7 +326,7 @@ P3:批量扇出/GPU 探针/容量轮/DPU,条件触发)。本节不另立行动�
   完全可复用,但跨域;机架级交付场景提及即可。
 - **无盘常驻节点**(Warewulf 谱系,HPC 内存盘节点)——与"落盘安装"
   哲学相反,观察(Warewulf 4 由 CIQ 维护,活跃,见 §8.4)。
-- **TPM 远程度量认证**(Keylime 式)——roadmap 17(TPM2+LUKS sealed key)
+- **TPM 远程度量认证**(Keylime 式)——TPM2+LUKS sealed key(roadmap Later)
   之上的延伸,观察。
 - **SEL 带外健康 watch**(BMC SEL 轮询→事件→webhook)——注意与已排除
   的"常驻**带内**故障感知"的边界:带外 BMC 轮询不在排除范围,SEL 读
@@ -343,7 +349,7 @@ P3:批量扇出/GPU 探针/容量轮/DPU,条件触发)。本节不另立行动�
 | [RackShift](https://github.com/fit2cloud/rackshift) | 643★ **2023-12 停更** | 国内唯一开源裸金属平台事实弃维护——**国内开源位空缺**;功能面可当中文市场用户预期清单 |
 | [FAI](https://github.com/faiproject/fai) | 415★ 活跃 | 德系老牌无人值守安装(NFS+class 体系);class 分组组织方式可参考 |
 | [Stacki](https://github.com/Teradata/stacki) | 237★ 2023 停更 | Teradata 装机引擎,半弃维护 |
-| [ezio](https://github.com/tjjh89017/ezio) | 228★ 活跃 | **BitTorrent 分发装机**;大规模 dd 批量装机的带宽优化思路,挂接 roadmap 19 容量轮 |
+| [ezio](https://github.com/tjjh89017/ezio) | 228★ 活跃 | **BitTorrent 分发装机**;大规模 dd 批量装机的带宽优化思路,挂接 roadmap Later 的装机容量轮 |
 | [Grendel](https://github.com/ubccr/grendel) | 72★ 活跃 | HPC 装机单二进制 Go(DHCP/DNS/PXE 一体);哲学同款,小众 |
 
 **淘汰名单**(佐证赛道淘汰率,移出扫描):Razor(Puppet,2020 归档)、
@@ -365,9 +371,10 @@ ShredOS/nwipe——擦盘启动盘行业惯例(decommission 已落地,生态位
 
 ### 8.5 行动清单
 
-拟落 roadmap 20~24(P1:burn-in 测试包 → BMC 凭证轮换 → 发现规则 →
+立项时拟落 roadmap 20~24(旧编号;现去向:burn-in 与 BMC 凭证轮换在 Next,
+其余在 Later)。原分组——P1:burn-in 测试包 → BMC 凭证轮换 → 发现规则 →
 硬件画像自动标签;P2 候选组:AI bring-up 模板/带内 RAID/NetBox 导出/
-自定义 iPXE/重置密码,条件触发)。本节不另立行动项。
+自定义 iPXE/重置密码,条件触发。本节不另立行动项。
 
 **结论三条**:①同域无新威胁,有价值的反倒是叙事证据(RackShift 停更
 +Stacki 衰落+淘汰名单→独立引擎生态位成立);②中文服务端装机开源生态

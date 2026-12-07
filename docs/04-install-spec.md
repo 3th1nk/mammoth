@@ -451,7 +451,8 @@ grub.cfg,`cat /proc/cmdline` 可验。
 (bootc)。共同点:**镜像自带布局,storage 退化为单目标盘选择器**;
 差异:交付物形态与运行时。
 
-**dd — 整盘镜像直写**(roadmap「镜像直写通路」,2026-11-06 真机定案):
+**dd — 整盘镜像直写**(2026-11-06 真机定案;交付记录与定案注记见
+[交付台账](delivered-ledger.md)「镜像直写通路」):
 
 ```jsonc
 { "image": { "source": "http://host/disk.raw.gz",       // http(s),引擎可及
@@ -465,14 +466,14 @@ grub.cfg,`cat /proc/cmdline` 可验。
   sha256sum` 单趟写 + **读回哈希验证**(流哈希看不见盘上真字节,
   LSI write-back 教训);conv=fsync + blockdev --flushbufs;
 - **CIDATA 槽契约**:镜像须自带分区表 + ≥16MiB 尾部槽分区(封装规范见
-  docs/09「镜像直写通路」)——identity/network/access 意图渲染为 NoCloud
+  本节 §5.45.1)——identity/network/access 意图渲染为 NoCloud
   seed 写入槽(共享实现 render/nocloud),镜像须含 cloud-init;
 - **applied 即终态**:写完读回通过 = 任务完成(镜像首启是镜像自己的事,
   无完成回调);重试语义同款(applied 不再进 boot-two);
 - 双载体(vMedia standard ISO + PXE NETBOOT)与工具池前置见
   docs/operations.md §4.5。
 
-**bootc — OCI 镜像安装**(roadmap 下一阶段 16;**已冻结,v1.4.2 起提交
+**bootc — OCI 镜像安装**([ADR-0004](adr/0004-bootc-oci-install-entry-closed.md);**已冻结,v1.4.2 起提交
 入口关闭**——`distro=bootc` 提交即拒(`SCHEMA_INVALID_SPEC`,文案带重开
 条件并指路 dd 通路);重开条件 = 持有 OCI OS 镜像流水线的真实客户,重开 =
 revert 门禁 + 从历史恢复契约校验。渲染 payload 自持。**以下 spec 形态仅作
@@ -494,6 +495,22 @@ revert 门禁 + 从历史恢复契约校验。渲染 payload 自持。**以下 s
   (容器存储走 tmpfs),离线机房不支持(extended ISO 不带 podman);
 - 共同校验(两通路同款):单盘选择器、wipe 必真、partitions/lvm/raid
   提交即拒(镜像拥有布局)。
+
+#### 5.45.1 dd 镜像封装规范(构建方契约)
+
+dd 通路镜像须自带分区表与引导器,且**最后一个分区为 ≥16MiB 的 CIDATA
+槽**(GPT type=0700 即可;agent 运行时 mkfs.vfat 覆盖后写入 NoCloud seed
+三件:identity/network/access)。机器侧**不做任何分区表操作**——alpine
+sfdisk 对大 MegaRAID 卷 append 确定性 EINVAL,内核自解析 GPT + `partx -a`
+强扫是唯一可靠路径(2026-11-06 2288H 真机定案)。构建示例(任意宿主
+parted):
+
+```sh
+parted -s img.img mklabel gpt mkpart system 1MiB 31MiB mkpart CIDATA 31MiB 47MiB
+```
+
+交付格式推荐 `raw.gz`(busybox gunzip 内建零依赖);`raw.xz` 可选(运行时
+apk add xz);无槽镜像 + seed 意图 = 任务失败(错误点名契约)。
 
 ### 5.5 package_source — 装机后的软件源指配
 

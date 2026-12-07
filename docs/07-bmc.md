@@ -96,7 +96,7 @@ cycle);绕开装机单独下发 BIOS 的调用方,须自行跟进一次 `cycle` 
 读 `GET /machines/{id}/bios` 活表确认落定——PATCH 2xx/任务 done 只代
 表 BMC 收下了 pending,不代表属性已生效。
 
-### 6.2 BIOS 基线模板与漂移巡检(批量下发,roadmap 下一阶段 13)
+### 6.2 BIOS 基线模板与漂移巡检(批量下发)
 
 BiosSetter 单机写之上的编排面——纯既有能力组合,无新 BMC 面:
 
@@ -167,7 +167,7 @@ BiosSetter 单机写之上的编排面——纯既有能力组合,无新 BMC 面
    console/bios 同步读先例(422 缺能力 / 502 BMC 错);IPMI 不实现
    (goipmi 命令栈无 SDR/SEL,先例:固件清单——真机全走 redfish);
 4. **边界**:周期带外巡检(异常→事件→webhook)是有状态服务化能力,
-   等真实需求触发再排(roadmap 候选组);本节只交付按需读。
+   等真实需求触发再排(docs/09-roadmap.md Later);本节只交付按需读。
 
 ### 6.5 boot_rescue 救援动作(内存修复系统,非破坏性)
 
@@ -204,7 +204,7 @@ mammoth 全件复用:alpine agent 内存系统(bootstrap/plan 机制)+ 虚拟介
 6. **边界**:机器状态机不动(rescue 不改 state);救援不修数据——内存
    系统里能做什么由运维决定,引擎只负责把机器送进可修复状态。
 
-### 6.6 decommission 退役动作流(生命周期收尾,roadmap 下一阶段 18)
+### 6.6 decommission 退役动作流(生命周期收尾)
 
 机器生命周期的终态编排(MAAS 释放/RackN Day-2 同型)——纯既有能力组合
 (DriveEraser/FirmwareInventory/SELReader/BiosSetter 读均已实装),本节

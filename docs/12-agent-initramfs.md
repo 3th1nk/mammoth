@@ -2,7 +2,7 @@
 
 > 状态:试点已落地并通过 qemu 全链验证(2026-09-18,BIOS + UEFI 双固件)。
 > 本文是该试点的结论记录:动机、架构、实现边界、验证证据与后续判断。
-> 决策出处:docs/09-roadmap.md(已交付台账 agent initramfs;整理前版本
+> 决策出处:docs/delivered-ledger.md(已交付台账 agent initramfs;roadmap 整理前版本
 > 为"下一阶段"第 1 项);docs/related-work.md §1
 > 修正结论(行业绕开"安装器内联跑")与 §3 行动清单 ③。
 
@@ -98,8 +98,8 @@ keep 任何形态(SupportLevel=none,提交门禁即拒)、xfs 等 ext4/vfat/swap
    linux-lts/grub)。"从池装系统"必须用 **extended ISO**(158+ 包,含
    内核/grub-bios/grub-efi/mkinitfs/dosfstools)。这与 debian netinst 池
    缺 netboot udeb(kernel-image-di)是同型发现:**镜像的随附池只覆盖
-   它自己引导所需,不覆盖"用它装系统"所需**。签名声明化(roadmap
-   "已评估并排除"节的发行版接入声明化条目)需要给池能力建模(boot_pool
+   它自己引导所需,不覆盖"用它装系统"所需**。签名声明化(发行版接入
+   声明化条目,docs/adr/0001)需要给池能力建模(boot_pool
    vs system_pool)。
 2. **DetectLayout 不识别 alpine**(探针 ISO 一直绕过通用 BuildBootISO
    直调 rebuildPatchedISO)。补齐后 alpine 成为一等布局家族——这也是
@@ -172,9 +172,9 @@ keep 任何形态(SupportLevel=none,提交门禁即拒)、xfs 等 ext4/vfat/swap
   SB 机器继续走方言路径或后续评估);
 - 真机回归(2288H 轮装时顺带:UEFI x64 一轮即可,载体与探针同源)。
 
-**对 roadmap 第 3 项(发行版接入声明化)的直接输入**
+**对发行版接入声明化评估的直接输入**
 (评估结论:注册面声明化已收敛——agent 三件套留在 agent 驱动内声明,
-决策记录见 docs/06 §6):
+决策记录见 docs/06 §6 与 docs/adr/0001):
 - 池能力必须建模:boot_pool(引导自足)vs system_pool(可装系统)——
   extended/standard 的差异就是这个字段;
 - DetectLayout 的布局知识(alpine 分支)是签名表的第一个候选条目;

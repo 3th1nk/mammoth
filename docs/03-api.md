@@ -245,7 +245,7 @@ Redfish 卷名/serial 与安装器视图可能不一致,见 docs/compat/huawei.m
 生成式 client 的 pkg/ 化(输出进 `pkg/api/client` 供外部 import)**不预
 做**:在出现第一个仓库外 Go 消费方(或仓库内第二个 Go HTTP 消费方)之前,
 生成代码留在 `internal/`,避免为想象中的读者发行公共面;届时是 cfg.yaml
-加一行输出的动作,见 docs/09-roadmap.md 等条件组。
+加一行输出的动作,见 docs/09-roadmap.md §5.4(Later)。
 
 ### 破坏性动作确认(规划)
 

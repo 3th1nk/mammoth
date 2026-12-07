@@ -78,8 +78,8 @@ visibility timeout + reaper 兜底)保证多 runner 消费不重不悬;api 无�
 2. **共享介质目录**:机器面 HTTP(`/netboot/files/`、`/render/`、
    `/netboot/store/`)从**本地 MediaDir** 读盘——所有节点 bind mount 同一台
    内核 nfsd 导出的介质目录(§4.7),`MAMMOTH_MEDIA_BASE_URI` 指向它
-   (单旋钮双消费者:BMC 与 casper 必须是同一 NFS 服务端,见 roadmap
-   2026-10-27 注)。
+   (单旋钮双消费者:BMC 与 casper 必须是同一 NFS 服务端,见
+   [ADR-0005](../docs/adr/0005-single-media-base-uri.md))。
 3. **api 前面挂 LB**(任意四层/七层轮询即可,机器面都是一次性拉取无会话),
    所有节点 `MAMMOTH_EXTERNAL_URL` 指向 LB VIP。
 4. **PXE 每 L2 一个应答者**:目标 L2 上的节点设 `MAMMOTH_PXE_MODE=builtin`

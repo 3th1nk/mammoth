@@ -53,7 +53,7 @@
 混合拓扑成立:引擎段 `builtin` 直服 + 其他装机段各放一台 edge——kit 由引擎统一
 导出(`MediaDir/netboot/external-tftp`),edge 周期同步;地址服务按段各管(引擎
 pool 只服务引擎段,edge 段归该段站点 DHCP;引擎池预留只写给本段机器)。远段无
-站点 DHCP 的缺口 = edge-pool 候选(roadmap)。
+站点 DHCP 时用 edge-pool(`--dhcp-pool`,operations.md §4.5.0)。
 
 | 变量 | 默认值 | 形态 | 说明 |
 |---|---|---|---|

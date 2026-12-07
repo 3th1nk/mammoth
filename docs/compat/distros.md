@@ -28,7 +28,7 @@
 | **CentOS 7** | `centos7` | Anaconda 19.31(python2 世代) | kickstart(同 `rocky9` 方言) | **full**(同 `rocky9`) | MAC → 接口名在 `%pre` 安装期解析 | ✅ 真机闭环(2288H;大盘需独立 /boot,见注记) |
 | **CentOS 8**(8.x,RHEL8 代;8.5.2111 验证) | `centos8` | Anaconda(RHEL8 代际) | kickstart(同 `rocky9` 方言,default 分支) | **full**(同 `rocky9`,机制同源) | MAC → 接口名在 `%pre` 安装期解析 | ✅ vMedia 真机闭环(2026-11-23,2288H,15 分钟六阶段全绿;验收采集含 util-linux 2.32 兼容两层修复,见 PXE 矩阵注记与 git log) |
 | **银河麒麟 V11**(Server V11 2503) | `kylinv11` | Anaconda(现代代际) | kickstart(同 `rocky9` 方言) | **full**(同 `rocky9`,机制同源) | MAC → 接口名在 `%pre` 安装期解析 | ✅ 真机闭环(2288H;中文 NFS 路径全链路验证) |
-| **银河麒麟 V10**(Server V10 SP3 2403) | `kylinv10` | Anaconda(RHEL8 代际 + NM 1.18) | kickstart(同 `rocky9` 方言) | **full**(同 `rocky9`) | MAC(渲染层带 NM 修复段) | ✅ vMedia 真机闭环(2026-11-21,一次 TTY2 现场解;根因已定案见下注记,驱动层根治修复待办) |
+| **银河麒麟 V10**(Server V10 SP3 2403) | `kylinv10` | Anaconda(RHEL8 代际 + NM 1.18) | kickstart(同 `rocky9` 方言) | **full**(同 `rocky9`) | MAC(渲染层带 NM 修复段) | ✅ vMedia 真机闭环(2026-11-21;netRepair v2 落地,2026-11-22 复验免干预,见下注记) |
 | Ubuntu Server 22.04 | `ubuntu22` | Subiquity | autoinstall(nocloud seed) | **partial**:`keep: disk` 可用;`keep: partitions/preserve` 提交即拒绝 | netplan `match.macaddress` 原生支持 | ✅ v0.3 |
 | Ubuntu Server 24.04 | `ubuntu24` | Subiquity | autoinstall(nocloud seed) | 同 ubuntu22 | 同 ubuntu22 | ✅ v0.3(真机复验 2026-10-29:routes 形态 netplan 落盘+全套凭据) |
 | Ubuntu Server 26.04 | `ubuntu26` | Subiquity | autoinstall(nocloud seed) | 同 ubuntu22 | 同 ubuntu22;**netplan 弃 gateway4 用 routes 形态**(26.04 的 netplan 拒绝 gateway4) | ✅ 真机闭环 2026-10-29(静态+DHCP 双形态;接口名 eno1np0 为 26.04 新 scheme) |
@@ -128,7 +128,7 @@ anaconda 19.31(python2 世代)+ util-linux 2.23 的四处方言差异,均已内�
 命令中的 UTF-8 中文目录(grub/isolinux 配置透传 → dracut → anaconda NFS
 挂载)均正常,安装源正确识别——中文目录本身不构成障碍。
 
-**V10 SP3 2403(✅ 真机闭环,2026-11-21;根因定案,根治修复待办)**:V10 的 NM
+**V10 SP3 2403(✅ 真机闭环,2026-11-21;netRepair v2 后免干预,2026-11-22 真机复验)**:V10 的 NM
 为 1.18 世代,对"initramfs 已配置过的设备"打运行态 **strict-unmanaged** 硬性
 标记,而其 payload 又以 NM 状态为网络判据——**死锁**:自动安装停在 text 概要
 的 Network spoke(`6) [!] Not connected`)。
@@ -148,14 +148,20 @@ connected → 安装继续,508 包全部装完 + `%post` 完成回调,六阶段�
 
 **渲染层 netRepair 段(%pre 修复 anaconda 写坏的 ifcfg:`HWADDR50:…` 缺
 `=`、UUID 段错位,再重新托管)治不了这个**——修复对象错了:病根不是 ifcfg
-畸形,而是 dracut 静态网本身诱发的 NM 运行态标记。**根治修复方向(待办)**:
-kickstart 系(rocky9/10、kylinv10/11、uniontechos)的 boot 参数**去掉 dracut
-静态网**(`ip=`/`ifname=`/`nameserver=`),装机环境交给 kickstart
-`network --activate` + NM 全权管理,netRepair 段随之退役;ubuntu/autoinstall
-通路的 `ip=`(casper 早期依赖)不动。裸 `ip=dhcp` 回退则死在更早:dracut
-阶段挂中文 NFS 路径失败(emergency shell)。
-**当前交付形态**:vMedia 真机全绿(需一次 TTY2 干预,见上);根治修复落地后
-免干预。V11 镜像零 workaround(推荐)。
+畸形,而是 dracut 静态网本身诱发的 NM 运行态标记。
+**根治修复已落地(netRepair v2,`f98b287`,2026-11-22)**:在原 %pre 段上
+扩展——先修 ifcfg 畸形,再 `rmmod`/`modprobe` 网卡驱动**重枚举设备**(现场
+实证的唯一有效解:unmanaged 标志随旧设备消亡,dracut 改名规则恢复 `m0`,
+NM 读 ifcfg-m0 自行激活),等 rename 后 connect 兜底;全步骤容忍失败,最差
+落到原本就会到达的交互汇总。渲染 **kylinv10-only**(其余 kickstart 发行版
+NM 代际新,不种该标记)。「去 dracut 静态网」初案放弃——PXE 载体下 dracut
+无网则 anaconda 拉不了远程 kickstart(inst.ks=http 鸡生蛋),boot 参数保持
+不变;ubuntu/autoinstall 通路的 `ip=`(casper 早期依赖)同样不动。裸
+`ip=dhcp` 回退则死在更早:dracut 阶段挂中文 NFS 路径失败(emergency shell)。
+**真机回归(2026-11-22,`job_b0bcf7ebcdd8`,k10-1122 在线)**:与上轮卡死
+场景同构(vMedia + 静态 .221@97 口)**完全无人值守**,anaconda 自动过
+network spoke 直达 %packages,六阶段全绿——免 TTY2 交互实锤。
+**当前交付形态**:vMedia 真机全绿且免干预。V11 镜像零 workaround(推荐)。
 
 ### ubuntu22(autoinstall)
 

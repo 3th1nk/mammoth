@@ -170,7 +170,7 @@ Boot 与装机段占址注意事项——见 [docs/operations.md](docs/operation
 | rocky 10 | kickstart | DVD ISO,UEFI-only 布局 | 同上 | 同上 | ✅ 真机闭环(2288H,UEFI-only) |
 | centos 7 | kickstart | minimal ISO | 同 ISO | 同上 | ✅ 虚拟介质 |
 | centos 8 | kickstart | DVD ISO | 同 ISO | HTTP 池或 NFS ISO | ✅ vMedia 真机闭环(2026-11-23,8.5.2111,2288H)——RHEL8 代内核 PXE 受固件 initrd 传递问题影响(装机走虚拟介质) |
-| kylin V10 / V11 | kickstart | DVD ISO | 同 ISO | 同上 | ✅ V11 真机闭环 · ✅ V10 vMedia 真机闭环(一次 TTY2 现场解;根因已定案,驱动层修复待办) |
+| kylin V10 / V11 | kickstart | DVD ISO | 同 ISO | 同上 | ✅ V11 真机闭环 · ✅ V10 vMedia 真机闭环(netRepair v2 落地后免干预;2026-11-22 复验) |
 | UOS | kickstart | DVD ISO | 同源 ISO | NFS ISO | ✅ 双通路 |
 | ubuntu 22.04 / 24.04 / 26.04 | autoinstall | **live-server** ISO(casper,重打包) | **live-server** ISO(squashfs 走 NFS) | 解包 ISO 树走 NFS | ✅ 双载体 |
 | debian 12 / 13 | preseed | **netinst** ISO(重打包) | **netinst** ISO(签名 HTTP 池)**+ 官方 netboot.tar.gz** + 暂存 udebs | HTTP 池(校验和完整、by-hash 回填) | ✅ 双载体 |

@@ -15,8 +15,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # owl 同款全量分组:actions(含 major)并成一个 PR。它们只被 CI 自身
+    # 消费,CI 绿就是兼容性验证,拆出 major 单独评审只会堆积 PR。
     groups:
-      actions-minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      github-actions:
+        patterns: ["*"]

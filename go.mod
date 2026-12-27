@@ -2,6 +2,8 @@ module github.com/3th1nk/mammoth
 
 go 1.26.0
 
+toolchain go1.26.12
+
 tool (
 	github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
 	github.com/pressly/goose/v3/cmd/goose

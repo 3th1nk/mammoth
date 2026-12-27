@@ -76,6 +76,10 @@ jobs:
       - name: Build images (amd64+arm64)
         uses: docker/bake-action@v6
         with:
+          # v6 起默认 Git context:BuildKit 远端 partial clone,context 里没有
+          # .git,版本探测(COPY .git + git describe)会挂;source: . 切回
+          # checkout 出的本地目录(v7 同语义,#31 升 v7 时无需再改)。
+          source: .
           files: docker-bake.hcl
           # docker-bake.hcl group "default" = [mammoth, mammoth-builder]; a
           # space-separated targets input reaches buildx as ONE literal name

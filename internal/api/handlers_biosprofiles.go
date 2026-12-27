@@ -91,8 +91,12 @@ func (s *Server) SetMachineBiosBaseline(ctx context.Context, request gen.SetMach
 		return nil, err
 	}
 	body := request.Body
+	// profile_id is pinned to *string via x-go-type (see openapi.yaml): a
+	// missing field and an explicit null both deserialize to nil — they are
+	// indistinguishable and both rejected, so clearing must be sent as the
+	// explicit "" rather than by omitting (or nulling) the field.
 	if body == nil || body.ProfileId == nil {
-		return nil, verr("SCHEMA_INVALID_BASELINE", "profile_id is required (null clears — send it explicitly)")
+		return nil, verr("SCHEMA_INVALID_BASELINE", "profile_id is required (send \"\" to clear)")
 	}
 	if pid := *body.ProfileId; pid != "" {
 		if _, err := s.BiosProfiles.Get(ctx, pid); err != nil {

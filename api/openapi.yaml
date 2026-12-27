@@ -485,8 +485,9 @@ paths:
       tags: [machines]
       summary: Assign (or clear) the machine's BIOS baseline profile
       description: |
-        body {profile_id: "..."} assigns; {profile_id: null} clears. The
-        profile must exist.
+        body {profile_id: "..."} assigns; {profile_id: ""} clears. The field
+        is required in practice: a missing or null profile_id is rejected —
+        clearing must be sent explicitly. The profile must exist.
       requestBody:
         required: true
         content:
@@ -2652,9 +2653,15 @@ components:
       required: [profile_id]
       properties:
         profile_id:
+          # x-go-type pins the generated field to *string: oapi-codegen v2.9
+          # models required fields as value types, which would collapse
+          # "missing" and "explicit null" into "" and silently clear the
+          # baseline. With the pointer, missing/null arrive as nil and the
+          # API rejects them — clearing requires the explicit "".
+          x-go-type: '*string'
           nullable: true
           type: string
-          description: The profile to assign; null clears the assignment.
+          description: The profile to assign; empty string clears the assignment.
 
     BiosDriftView:
       type: object

@@ -914,9 +914,11 @@ def main():
                         and all(st["state"] == "succeeded" for st in utasks[0].get("stages", [])),
                         str([st["state"] for st in (utasks[0].get("stages") if utasks else [])]))
 
-    # ramdisk probe: optional feature, explicit gating (docs/05 §4)
+    # ramdisk probe: optional feature, explicit gating (docs/05 §4). The
+    # power-state gate (691d85f) 422s ramdisk discovers against machines not
+    # known-off — fake BMC leaves it "unknown", so confirm explicitly.
     status, rjob = c.post(f"/api/v1/machines/{machines[0]}/actions",
-                          {"type": "discover", "probe": "ramdisk"})
+                          {"type": "discover", "probe": "ramdisk", "confirm": True})
     ok &= check("ramdisk discover accepted as job", status == 202, f"{status}")
     rjob_f, rtasks = wait_job(c, rjob["id"], {"failed", "succeeded", "partial"}, timeout=60)
     rerr = (rtasks[0].get("error") or {}) if rtasks else {}
